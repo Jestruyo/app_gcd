@@ -64,6 +64,10 @@ const Navigation = {
                 e.preventDefault();
                 const page = e.currentTarget.getAttribute('data-page');
                 this.loadPage(page);
+                // Close mobile menu after navigation
+                if (window.innerWidth <= 768 && typeof MobileMenu !== 'undefined') {
+                    MobileMenu.close();
+                }
             });
         });
 
