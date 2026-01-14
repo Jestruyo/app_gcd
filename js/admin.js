@@ -95,6 +95,7 @@ const Admin = {
                             </tbody>
                         </table>
                     </div>
+                    <div class="mobile-cards" id="inventarioMobileCards"></div>
                 </div>
             </div>
         `;
@@ -105,8 +106,10 @@ const Admin = {
         try {
             const lavadoras = await GoogleSheets.getLavadoras();
             const tbody = document.getElementById('inventarioTableBody');
+            const mobileCards = document.getElementById('inventarioMobileCards');
             
             if (lavadoras && lavadoras.length > 0) {
+                // Desktop table
                 tbody.innerHTML = lavadoras.map(lav => `
                     <tr>
                         <td>${lav.id || ''}</td>
@@ -118,12 +121,41 @@ const Admin = {
                         </td>
                     </tr>
                 `).join('');
+                
+                // Mobile cards
+                mobileCards.innerHTML = lavadoras.map(lav => `
+                    <div class="mobile-card">
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">ID</span>
+                            <span class="mobile-card-value">${lav.id || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Nombre/Modelo</span>
+                            <span class="mobile-card-value">${lav.nombre || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Estado</span>
+                            <span class="mobile-card-value"><span class="badge badge-${lav.estado === 'disponible' ? 'success' : 'warning'}">${lav.estado || ''}</span></span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Última Mantención</span>
+                            <span class="mobile-card-value">${lav.ultimaMantencion || 'N/A'}</span>
+                        </div>
+                        <div class="mobile-card-actions">
+                            <button class="btn btn-secondary" onclick="Admin.editLavadora('${lav.id}')">Editar</button>
+                        </div>
+                    </div>
+                `).join('');
             } else {
                 tbody.innerHTML = '<tr><td colspan="5">No hay lavadoras registradas</td></tr>';
+                mobileCards.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--text-secondary);">No hay lavadoras registradas</p>';
             }
         } catch (error) {
             console.error('Error loading inventario:', error);
             document.getElementById('inventarioTableBody').innerHTML = '<tr><td colspan="5">Error al cargar datos</td></tr>';
+            if (document.getElementById('inventarioMobileCards')) {
+                document.getElementById('inventarioMobileCards').innerHTML = '<p style="text-align: center; padding: 20px; color: var(--danger-color);">Error al cargar datos</p>';
+            }
         }
     },
 
@@ -171,8 +203,10 @@ const Admin = {
         try {
             const tarifas = await GoogleSheets.getTarifas();
             const tbody = document.getElementById('tarifasTableBody');
+            const mobileCards = document.getElementById('tarifasMobileCards');
             
             if (tarifas && tarifas.length > 0) {
+                // Desktop table
                 tbody.innerHTML = tarifas.map(tar => `
                     <tr>
                         <td>${tar.id || ''}</td>
@@ -185,12 +219,45 @@ const Admin = {
                         </td>
                     </tr>
                 `).join('');
+                
+                // Mobile cards
+                mobileCards.innerHTML = tarifas.map(tar => `
+                    <div class="mobile-card">
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">ID</span>
+                            <span class="mobile-card-value">${tar.id || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Tipo</span>
+                            <span class="mobile-card-value">${tar.tipo || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Precio</span>
+                            <span class="mobile-card-value">$${tar.precio || 0}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Duración</span>
+                            <span class="mobile-card-value">${tar.duracion || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Estado</span>
+                            <span class="mobile-card-value"><span class="badge badge-${tar.activa ? 'success' : 'danger'}">${tar.activa ? 'Activa' : 'Inactiva'}</span></span>
+                        </div>
+                        <div class="mobile-card-actions">
+                            <button class="btn btn-secondary" onclick="Admin.editTarifa('${tar.id}')">Editar</button>
+                        </div>
+                    </div>
+                `).join('');
             } else {
                 tbody.innerHTML = '<tr><td colspan="6">No hay tarifas registradas</td></tr>';
+                mobileCards.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--text-secondary);">No hay tarifas registradas</p>';
             }
         } catch (error) {
             console.error('Error loading tarifas:', error);
             document.getElementById('tarifasTableBody').innerHTML = '<tr><td colspan="6">Error al cargar datos</td></tr>';
+            if (document.getElementById('tarifasMobileCards')) {
+                document.getElementById('tarifasMobileCards').innerHTML = '<p style="text-align: center; padding: 20px; color: var(--danger-color);">Error al cargar datos</p>';
+            }
         }
     },
 
@@ -226,6 +293,7 @@ const Admin = {
                             </tbody>
                         </table>
                     </div>
+                    <div class="mobile-cards" id="usuariosMobileCards"></div>
                 </div>
             </div>
         `;
@@ -236,8 +304,10 @@ const Admin = {
         try {
             const usuarios = await GoogleSheets.getUsuarios();
             const tbody = document.getElementById('usuariosTableBody');
+            const mobileCards = document.getElementById('usuariosMobileCards');
             
             if (usuarios && usuarios.length > 0) {
+                // Desktop table
                 tbody.innerHTML = usuarios.map(usr => `
                     <tr>
                         <td>${usr.usuario || ''}</td>
@@ -249,12 +319,41 @@ const Admin = {
                         </td>
                     </tr>
                 `).join('');
+                
+                // Mobile cards
+                mobileCards.innerHTML = usuarios.map(usr => `
+                    <div class="mobile-card">
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Usuario</span>
+                            <span class="mobile-card-value">${usr.usuario || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Rol</span>
+                            <span class="mobile-card-value"><span class="badge badge-info">${usr.rol || ''}</span></span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Email</span>
+                            <span class="mobile-card-value">${usr.email || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Estado</span>
+                            <span class="mobile-card-value"><span class="badge badge-${usr.activo ? 'success' : 'danger'}">${usr.activo ? 'Activo' : 'Inactivo'}</span></span>
+                        </div>
+                        <div class="mobile-card-actions">
+                            <button class="btn btn-secondary" onclick="Admin.editUsuario('${usr.usuario}')">Editar</button>
+                        </div>
+                    </div>
+                `).join('');
             } else {
                 tbody.innerHTML = '<tr><td colspan="5">No hay usuarios registrados</td></tr>';
+                mobileCards.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--text-secondary);">No hay usuarios registrados</p>';
             }
         } catch (error) {
             console.error('Error loading usuarios:', error);
             document.getElementById('usuariosTableBody').innerHTML = '<tr><td colspan="5">Error al cargar datos</td></tr>';
+            if (document.getElementById('usuariosMobileCards')) {
+                document.getElementById('usuariosMobileCards').innerHTML = '<p style="text-align: center; padding: 20px; color: var(--danger-color);">Error al cargar datos</p>';
+            }
         }
     },
 
@@ -294,6 +393,7 @@ const Admin = {
                             </tbody>
                         </table>
                     </div>
+                    <div class="mobile-cards" id="solicitudesMobileCards"></div>
                 </div>
             </div>
         `;
@@ -304,10 +404,13 @@ const Admin = {
         try {
             const solicitudes = await GoogleSheets.getSolicitudes();
             const tbody = document.getElementById('solicitudesTableBody');
+            const mobileCards = document.getElementById('solicitudesMobileCards');
             
             if (solicitudes && solicitudes.length > 0) {
                 // Sort by delivery time
                 const sorted = solicitudes.sort((a, b) => new Date(a.fechaHoraEntrega) - new Date(b.fechaHoraEntrega));
+                
+                // Desktop table
                 tbody.innerHTML = sorted.map(sol => `
                     <tr>
                         <td>${sol.id || ''}</td>
@@ -320,12 +423,45 @@ const Admin = {
                         </td>
                     </tr>
                 `).join('');
+                
+                // Mobile cards
+                mobileCards.innerHTML = sorted.map(sol => `
+                    <div class="mobile-card">
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">ID</span>
+                            <span class="mobile-card-value">${sol.id || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Cliente</span>
+                            <span class="mobile-card-value">${sol.cliente || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Lavadora</span>
+                            <span class="mobile-card-value">${sol.lavadora || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Fecha/Hora Entrega</span>
+                            <span class="mobile-card-value">${sol.fechaHoraEntrega || ''}</span>
+                        </div>
+                        <div class="mobile-card-row">
+                            <span class="mobile-card-label">Estado</span>
+                            <span class="mobile-card-value"><span class="badge badge-${this.getEstadoBadgeClass(sol.estado)}">${sol.estado || ''}</span></span>
+                        </div>
+                        <div class="mobile-card-actions">
+                            <button class="btn btn-secondary" onclick="Admin.viewSolicitud('${sol.id}')">Ver</button>
+                        </div>
+                    </div>
+                `).join('');
             } else {
                 tbody.innerHTML = '<tr><td colspan="6">No hay solicitudes registradas</td></tr>';
+                mobileCards.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--text-secondary);">No hay solicitudes registradas</p>';
             }
         } catch (error) {
             console.error('Error loading solicitudes:', error);
             document.getElementById('solicitudesTableBody').innerHTML = '<tr><td colspan="6">Error al cargar datos</td></tr>';
+            if (document.getElementById('solicitudesMobileCards')) {
+                document.getElementById('solicitudesMobileCards').innerHTML = '<p style="text-align: center; padding: 20px; color: var(--danger-color);">Error al cargar datos</p>';
+            }
         }
     },
 

@@ -416,19 +416,88 @@ table tr:hover {
     background-color: var(--bg-color);
 }
 
+/* Mobile Card View */
+.mobile-cards {
+    display: none;
+}
+
+.mobile-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.mobile-card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-card-row:last-child {
+    border-bottom: none;
+    padding-top: 12px;
+    margin-top: 8px;
+}
+
+.mobile-card-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 13px;
+    flex: 0 0 40%;
+}
+
+.mobile-card-value {
+    flex: 1;
+    text-align: right;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.mobile-card-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.mobile-card-actions .btn {
+    flex: 1;
+    max-width: 120px;
+}
+
 @media (max-width: 768px) {
+    /* Hide tables on mobile, show cards */
+    .table-container {
+        display: none;
+    }
+    
+    .mobile-cards {
+        display: block;
+    }
+    
+    /* Keep table styles for larger mobile devices if needed */
     table {
-        font-size: 14px;
+        font-size: 13px;
     }
     
     table th,
     table td {
-        padding: 8px;
+        padding: 8px 6px;
     }
     
-    .table-container {
-        margin: 0 -16px;
-        padding: 0 16px;
+    table th {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+    
+    /* Buttons in mobile cards */
+    .mobile-card .btn {
+        padding: 8px 16px;
+        font-size: 14px;
     }
 }
 
@@ -661,13 +730,29 @@ table tr:hover {
     }
     
     .card-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+    
+    .card-header > h2 {
+        width: 100%;
+        margin: 0;
     }
     
     .card-header button {
         width: 100%;
+        margin-top: 4px;
+    }
+    
+    /* Filter forms in cards */
+    .card-body .form-group {
+        margin-bottom: 16px;
+    }
+    
+    .card-body .form-group label {
+        font-size: 14px;
+        margin-bottom: 6px;
     }
 }
 
@@ -678,5 +763,24 @@ table tr:hover {
     
     .stats-card .value {
         font-size: 20px;
+    }
+    
+    table {
+        font-size: 12px;
+        min-width: 500px;
+    }
+    
+    table th,
+    table td {
+        padding: 6px 4px;
+    }
+    
+    table .btn {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+    
+    .card-header h2 {
+        font-size: 16px;
     }
 }
